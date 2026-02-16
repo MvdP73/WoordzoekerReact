@@ -1,4 +1,5 @@
-﻿using MySql.Data.MySqlClient;
+﻿
+using MySqlConnector;
 using Server.Core.Interfaces;
 using Server.Core.Models;
 
@@ -10,7 +11,8 @@ public class PuzzleRepository : IRepository<Puzzle>
 
     public PuzzleRepository(IConfiguration config)
     {
-        _connectionString = config.GetConnectionString("DefaultConnection");
+        _connectionString = config.GetConnectionString("DefaultConnection")
+                            ?? throw new InvalidOperationException("Connection string niet gevonden!");
     }
 
     public async Task InsertAsync(Puzzle entity)

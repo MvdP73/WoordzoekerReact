@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Client/Client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="Server/Server.csproj" Id="d5ff9c67-0683-47aa-8d52-c40cb07e84eb" />
+</Solution>
